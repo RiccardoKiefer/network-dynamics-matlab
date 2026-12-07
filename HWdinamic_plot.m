@@ -1,0 +1,38 @@
+clear all
+close all
+clc
+
+n = 64;
+[W,G]=barbell4n(n);
+
+%n = numnodes(G);
+x0 = zeros(n,1);
+y0 = zeros(n,1);
+% z0 = zeros(n,1);
+
+%node initialization slow
+x0(n/2 +1:n)=1;
+
+%node initialization fast
+y0(2:2:n)=1;
+
+%node initialization test fast? No.
+% z0(2:2:n)=1;
+% z0(n/2 +1:n)=z0(n/2:-1:1);
+
+%invariant distribution 
+d = degree(G)';
+pi = d/sum(d);
+
+%consensus
+cns = (pi*x0)*ones(n,1);
+
+%lazy matrix
+P = rdivide(W,d');
+P_l = (eye(n)+P)/2;
+
+% y = convergence_vector(x0,cns,P_l,10e-6);
+% 
+% y_s = 2*(y - 0.5);
+% 
+% v = dinamic_plot(y_s,G)
